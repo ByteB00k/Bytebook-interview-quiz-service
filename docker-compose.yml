@@ -1,0 +1,31 @@
+services:
+
+  interview-quiz-service:
+    image: interview-quiz-service
+    container_name: bytebook-interview-quiz-service
+    build:
+      context: .
+      dockerfile: Dockerfile
+    ports:
+      - "8080:8080"
+    depends_on:
+      - config-server
+
+  config-server:
+    image: roman3455/bytebook-config-server:0.0.1-27c2d3c
+    container_name: bytebook-config-server
+    ports:
+      - "8882:8882"
+    environment:
+      ENCRYPT_KEY: ${ENCRYPT_KEY}
+
+  postgres:
+    image: postgres:17.5
+    container_name: bytebook-postgres-db
+    ports:
+      - "5432:5432"
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+    depends_on:
+      - config-server
